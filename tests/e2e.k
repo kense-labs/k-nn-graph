@@ -13,5 +13,10 @@ fn main() {
     let bad = nn_graph::add_node(g, 1, 0, 99, 0.0);
     assert(!bad.ok && bad.rc == 2);
     assert(nn_graph::graph_diagnostic(bad.rc) == "invalid predecessor index (DAG violation)");
+
+    let b1 = nn_graph::add_node(g, 9, -1, -1, 0.0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(nn_graph::graph_diagnostic(0) == "ok");
+    assert(nn_graph::graph_diagnostic(1) == "invalid op code or graph capacity exceeded");
     print("E2E OK");
 }
