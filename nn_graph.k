@@ -1,7 +1,7 @@
 namespace nn_graph;
 
 import std;
-import .internal.core;
+import .internal.nn_graph_core;
 
 struct ComputeGraph {
     count: i64     = 0,
@@ -41,7 +41,7 @@ fn add_node(g: ComputeGraph&, op: i64, lhs: i64, rhs: i64, cval: f64) -> NodeRes
     }
     let va = if op >= 1 { g.vals[lhs] } else { 0.0 };
     let vb = if op == 1 || op == 2 { g.vals[rhs] } else { 0.0 };
-    let v = core::eval_op(op, va, vb, cval);
+    let v = nn_graph_core::eval_op(op, va, vb, cval);
     g.ops[n] = op;
     g.lhs[n] = lhs;
     g.rhs[n] = rhs;

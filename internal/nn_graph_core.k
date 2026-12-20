@@ -1,4 +1,4 @@
-namespace core;
+namespace nn_graph_core;
 
 import std;
 
